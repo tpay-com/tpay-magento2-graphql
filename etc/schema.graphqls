@@ -1,0 +1,112 @@
+type Query {
+    tpayPaymentMethods: [TpayPaymentMethod] @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Query\\PaymentMethods") @doc(description: "Provides Tpay available payment methods with additional data like images, etc.") @cache(cacheable: false)
+    tpayStoredCards: [TpayStoredCard] @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Query\\StoredTokens") @doc(description: "Provides list of saved cards of the logged in customer (display data only, the card token is never returned)") @cache(cacheable: false)
+    tpayBlikStoredAlias: [TpayStoredBlikAlias] @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Query\\BlikAlias") @doc(description: "Provides stored BLIK alias of the logged in customer (empty list when there is none, the alias value is never returned)") @cache(cacheable: false)
+}
+
+type Mutation {
+    tpayCreateTransaction(input: CreateTpayTransactionInput): CreateTpayTransactionOutput @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\CreateTransaction")
+    tpayCardPayment(input: CardPaymentInput): TpayPayOutput @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\CardPayment")
+    tpayStoredCardPayment(input: StoredCardPaymentInput): TpayPayOutput @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\StoredCardPayment")
+    tpayBlikPayment(input: BlikPaymentInput): TpayPayOutput @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\BlikPayment")
+    tpayBlikAliasPayment(input: BlikAliasPaymentInput): TpayPayOutput @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\BlikAliasPayment")
+}
+
+type TpayStoredBlikAlias @doc(description: "Stored BLIK alias (without the alias value)") {
+    id: Int! @doc(description: "Stored alias record ID")
+    createdAt: String @doc(description: "Date when the alias was stored")
+}
+
+type TpayPaymentMethod @doc(description: "The standard output of tpayPaymentMethods Query, OpenApi Config should be valid") {
+    id: Int @doc(description: "Method ID")
+    fullName: String @doc(description: "Method name")
+    image: String @doc(description: "Method image URL")
+    available: Boolean @doc(description: "Is channel available right now")
+    onlinePayment: Boolean @doc(description: "Determines if instant payment can be done")
+    instantRedirection: Boolean @doc(description: "Determines if instant user redirect has to be processed")
+    groups: [ChannelGroups] @doc(description: "List of channel groups")
+    constraints: [ChannelConstraints] @doc(description: "List of constraints")
+}
+
+type TpayStoredCard @doc(description: "Saved card (without the card token)"){
+    tokenId: Int! @doc(description: "Saved card ID - send it as tokenId in tpayStoredCardPayment")
+    cardShortCode: String! @doc(description: "Last digits of the card number, for example ****1234")
+    vendor: String! @doc(description: "Card vendor")
+}
+
+type ChannelGroups @doc(description: "Part of TpayPaymentMethod") {
+    id: Int @doc(description: "ID")
+    name: String @doc(description: "Group name")
+    image: Image @doc(description: "IMG object")
+}
+
+type Image {
+    url: String @doc(description: "Image URL")
+}
+
+type ChannelConstraints @doc(description: "Part of TpayPaymentMethod") {
+    field: String @doc(description: "Field to be checked in this condition")
+    type: String @doc(description: "Type like min or max")
+    value: String @doc(description: "Value, can be an amount or value")
+}
+
+input CardPaymentInput {
+    cart_id: String @doc(description: "Masked ID of the cart the order was placed from (the cart_id used in placeOrder). Required for guest orders")
+    incrementId: String @doc(description: "Magento increment ID for order. Enough only for the logged in customer who placed the order; guests must send cart_id")
+    transactionId: String @doc(description: "Tpay transaction ta_xxxx ID - can be null for OriginApi card sales")
+    cardData: String! @doc(description: "Encrypted card data, example of encryption algorithm can be found in tpaycom/magento2basic")
+    storeCard: Boolean! @doc(description: "Users decision if card token can be stored in your app")
+    shortCode: String @doc(description: "Last 4 digits of the card number, for example 0000. Required (exactly 4 digits) when storeCard is true")
+    cardVendor: String @doc(description: "Card vendor: visa, jcb, dinersclub, maestro, amex or mastercard (other values are stored as undefined)")
+}
+
+input StoredCardPaymentInput {
+    cart_id: String @doc(description: "Masked ID of the cart the order was placed from (optional, must match the order when sent)")
+    incrementId: String @doc(description: "Magento increment ID for order placed by the logged in customer (or send cart_id)")
+    transactionId: String @doc(description: "Tpay transaction ta_xxxx ID - can be null for OriginApi card sales")
+    tokenId: String! @doc(description: "Token ID from TpayStoredCard type")
+}
+
+input BlikAliasPaymentInput {
+    cart_id: String @doc(description: "Masked ID of the cart the order was placed from (optional, must match the order when sent)")
+    incrementId: String @doc(description: "Magento increment ID for order placed by the logged in customer (or send cart_id)")
+    transactionId: String! @doc(description: "Tpay transaction ta_xxxx ID")
+    blikAlias: String @deprecated(reason: "The stored BLIK alias is resolved server-side from the authenticated customer token; this field is ignored.") @doc(description: "Optional legacy field ignored by the server (the stored alias is resolved from the authenticated customer token)")
+}
+
+input BlikPaymentInput {
+    cart_id: String @doc(description: "Masked ID of the cart the order was placed from (the cart_id used in placeOrder). Required for guest orders")
+    incrementId: String @doc(description: "Magento increment ID for order. Enough only for the logged in customer who placed the order; guests must send cart_id")
+    transactionId: String! @doc(description: "Tpay transaction ta_xxxx ID")
+    blikCode: String! @doc(description: "BLIK code - use only of code or token fields")
+    registerAlias: Boolean @doc(description: "Logged in customer paying his own order only: register BLIK One-Click alias with this payment (confirmed by the customer in the bank app, then available in tpayBlikAliasPayment). OpenAPI only")
+}
+
+type CreateTpayTransactionOutput {
+    transaction: String
+    redirectUrl: String
+}
+
+input CreateTpayTransactionInput {
+    real_order_id: String!
+}
+
+type TpayPayOutput {
+    transaction: String @doc(description: "Tpay transaction identifier associated with the payment")
+    result: String @doc(description: "Normalized payment outcome: success, error or redirect")
+    redirectUrl: String! @doc(description: "3-D Secure / Tpay paywall URL when result is redirect, or status path/indicator (success, error, magento2basic/tpay/success, magento2basic/tpay/error)")
+}
+
+input PaymentMethodInput {
+    tpay: TpayInput
+}
+
+input TpayInput {
+    channel: Int @doc(description: "Set channel ID, group ID or just ignore it to allow user to choose bank on Tpay paywall")
+    group: Int
+    accept_tos: Boolean!
+}
+
+type Order {
+    tpay: CreateTpayTransactionOutput @doc(description: "Tpay transaction output") @resolver(class: "Tpay\\Magento2GraphQl\\Model\\Resolver\\Mutation\\CreateTransaction")
+}

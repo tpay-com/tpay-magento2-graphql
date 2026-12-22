@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-label="Tpay GraphQL Settings in Magento 2 Admin">
+  <rect width="760" height="270" rx="6" fill="#f8f9fa" stroke="#d1d5db"/>
+  <rect x="16" y="16" width="728" height="38" rx="4" fill="#eb5202"/>
+  <text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">GraphQL Settings (Stores &gt; Configuration &gt; Sales &gt; Payment Methods &gt; Tpay)</text>
+  <text x="40" y="90" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#374151">Success URL</text>
+  <rect x="210" y="70" width="510" height="32" rx="3" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="222" y="91" font-family="Consolas, monospace" font-size="12" fill="#4b5563">https://storefront.example.com/checkout/success</text>
+  <text x="40" y="150" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#374151">Error URL</text>
+  <rect x="210" y="130" width="510" height="32" rx="3" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="222" y="151" font-family="Consolas, monospace" font-size="12" fill="#4b5563">https://storefront.example.com/checkout/error</text>
+  <text x="40" y="210" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#374151">Notification URL</text>
+  <rect x="210" y="190" width="510" height="32" rx="3" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="222" y="211" font-family="Consolas, monospace" font-size="12" fill="#4b5563">https://magento.example.com/magento2basic/tpay/notification</text>
+  <text x="210" y="245" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">Only valid https:// URLs are accepted. Leave empty to use default Magento store URLs.</text>
+</svg>

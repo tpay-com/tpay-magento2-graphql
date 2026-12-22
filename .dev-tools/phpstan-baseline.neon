@@ -1,0 +1,86 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Call to an undefined method Magento\\\\Checkout\\\\Model\\\\Session\\:\\:unsQuoteId\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/BlikAliasPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Checkout\\\\Model\\\\Session\\:\\:unsQuoteId\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/BlikPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getData\\(\\)\\.$#"
+			count: 2
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Cannot unset offset 'card_data' on array\\{card_save\\: bool\\}\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Cannot unset offset 'card_id' on array\\{card_save\\: bool\\}\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Cannot unset offset 'card_vendor' on array\\{card_save\\: bool\\}\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Cannot unset offset 'short_code' on array\\{card_save\\: bool\\}\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CardPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Checkout\\\\Model\\\\Session\\:\\:getLastOrderId\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CreateTransaction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Store\\\\Api\\\\Data\\\\StoreInterface\\:\\:getCurrentCurrencyCode\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CreateTransaction.php
+
+		-
+			message: "#^Call to an undefined method Tpay\\\\Magento2\\\\Api\\\\TpayInterface\\:\\:getTpayFormData\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/CreateTransaction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getData\\(\\)\\.$#"
+			count: 2
+			path: ../Model/Resolver/Mutation/StoredCardPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Mutation/StoredCardPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\GraphQl\\\\Query\\\\Resolver\\\\ContextInterface\\:\\:getExtensionAttributes\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Query/BlikAlias.php
+
+		-
+			message: "#^Parameter \\#1 \\$context of method Magento\\\\CustomerGraphQl\\\\Model\\\\Customer\\\\GetCustomer\\:\\:execute\\(\\) expects Magento\\\\GraphQl\\\\Model\\\\Query\\\\ContextInterface, Magento\\\\Framework\\\\GraphQl\\\\Query\\\\Resolver\\\\ContextInterface given\\.$#"
+			count: 1
+			path: ../Model/Resolver/Query/BlikAlias.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\GraphQl\\\\Query\\\\Resolver\\\\ContextInterface\\:\\:getExtensionAttributes\\(\\)\\.$#"
+			count: 1
+			path: ../Model/Resolver/Query/StoredTokens.php
+
+		-
+			message: "#^Parameter \\#1 \\$context of method Magento\\\\CustomerGraphQl\\\\Model\\\\Customer\\\\GetCustomer\\:\\:execute\\(\\) expects Magento\\\\GraphQl\\\\Model\\\\Query\\\\ContextInterface, Magento\\\\Framework\\\\GraphQl\\\\Query\\\\Resolver\\\\ContextInterface given\\.$#"
+			count: 1
+			path: ../Model/Resolver/Query/StoredTokens.php

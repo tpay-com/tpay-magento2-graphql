@@ -1,0 +1,31 @@
+{
+    "name": "tpay-com/magento2-graphql",
+    "description": "Tpay.com module which provides an GraphQL Mutations and Providers to handle payments",
+    "license": "GPL-3.0-or-later",
+    "type": "magento2-module",
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "^102.0 || ^103.0",
+        "tpay/magento2": "^3.0"
+    },
+    "repositories": {
+        "composer-magento": {
+            "type": "composer",
+            "url": "https://repo.magento.com/"
+        }
+    },
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "Tpay\\Magento2GraphQl\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "magento/composer-dependency-version-audit-plugin": true
+        }
+    }
+}
